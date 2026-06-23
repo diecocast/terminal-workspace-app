@@ -1,0 +1,48 @@
+[package]
+name = "terminal-workspace"
+version = "0.1.0"
+description = "Terminal Workspace — a beautiful multi-terminal workspace manager"
+authors = ["Terminal Workspace contributors"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "terminal_workspace_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+portable-pty = "0.9.0"
+parking_lot = "0.12.5"
+dashmap = "6.2.1"
+base64 = "0.22.1"
+thiserror = "2.0.18"
+which = "8.0.2"
+log = "0.4.30"
+env_logger = "0.11.10"
+uuid = { version = "1.23.2", features = ["v4"] }
+
+# Read CF_HDROP file paths from the Windows clipboard (paste files into a term).
+[target.'cfg(windows)'.dependencies]
+clipboard-win = "5"
+
+# Optimized release build: best runtime performance + smallest binary.
+# (panic unwinding is kept so Tauri can still catch command panics gracefully.)
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+

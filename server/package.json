@@ -1,0 +1,17 @@
+{
+  "name": "tw-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Relay server for Terminal Workspace remote portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "express-rate-limit": "^7.4.1"
+  }
+}

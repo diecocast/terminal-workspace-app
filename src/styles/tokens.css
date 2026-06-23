@@ -1,0 +1,208 @@
+/* ===========================================================================
+   Terminal Workspace — design tokens
+   Dark-first, with a light theme. Tasteful violet/indigo accent, layered
+   near-black surfaces, soft shadows. Toggle via <html data-theme="light">.
+   =========================================================================== */
+
+:root {
+  /* Surfaces (dark) */
+  --bg-base: #0a0b10;
+  --bg-surface: #0e1018;
+  --bg-elevated: #14161f;
+  --bg-inset: #0b0d13;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --bg-active: rgba(255, 255, 255, 0.07);
+
+  /* Glass */
+  --glass-bg: rgba(20, 22, 31, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 18px;
+
+  /* Borders */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+
+  /* Text */
+  --text-primary: #e7e9f0;
+  --text-secondary: #9ca3b6;
+  --text-muted: #5e6478;
+  --text-faint: #3a3f50;
+
+  /* Accent (violet / indigo) */
+  --accent: #7c5cff;
+  --accent-hover: #8f74ff;
+  --accent-press: #6a49f0;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(124, 92, 255, 0.14);
+  --accent-ring: rgba(124, 92, 255, 0.55);
+  --accent-glow: rgba(124, 92, 255, 0.22);
+
+  /* Semantic */
+  --success: #3ecf8e;
+  --warn: #f5b343;
+  --error: #ff5d5d;
+  --info: #4aa8ff;
+
+  /* Accent for the "Claude" kind */
+  --claude: #d97757;
+  --claude-soft: rgba(217, 119, 87, 0.15);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 13px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* Spacing scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border);
+
+  /* Layout dimensions */
+  --titlebar-h: 40px;
+  --topbar-h: 50px;
+  --footer-h: 26px;
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 66px;
+
+  /* Typography */
+  --font-ui: "Inter", -apple-system, "Segoe UI", system-ui, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", "SFMono-Regular",
+    ui-monospace, "Menlo", "Consolas", monospace;
+
+  --motion-fast: 110ms;
+  --motion: 180ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] {
+  --bg-base: #f4f5f8;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-inset: #fbfbfd;
+  --bg-hover: rgba(10, 12, 24, 0.04);
+  --bg-active: rgba(10, 12, 24, 0.07);
+
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(10, 12, 24, 0.08);
+
+  --border: rgba(10, 12, 24, 0.09);
+  --border-strong: rgba(10, 12, 24, 0.16);
+
+  --text-primary: #161a26;
+  --text-secondary: #515870;
+  --text-muted: #8990a4;
+  --text-faint: #c2c7d4;
+
+  --accent-soft: rgba(124, 92, 255, 0.12);
+  --accent-glow: rgba(124, 92, 255, 0.18);
+
+  --shadow-sm: 0 1px 2px rgba(10, 12, 24, 0.08);
+  --shadow-md: 0 8px 24px rgba(10, 12, 24, 0.1);
+  --shadow-lg: 0 18px 50px rgba(10, 12, 24, 0.16);
+  --shadow-pop: 0 12px 40px rgba(10, 12, 24, 0.18), 0 0 0 1px var(--border);
+}
+
+/* ------------------------------ Base reset ------------------------------ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* ----------------------------- Scrollbars ------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+  background-clip: padding-box;
+}
+
+/* Utility animations */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}

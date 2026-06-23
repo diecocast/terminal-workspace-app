@@ -1,0 +1,41 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-portal
+dist-ssr
+*.local
+
+# Secrets / local env (NEVER commit) — keep only the .example files
+.env
+.env.*
+!.env.example
+server/.env
+
+# Built web portal copied into the relay at deploy time
+server/public/*
+!server/public/.gitkeep
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Claude Code local state (project context lives in CLAUDE.md)
+.claude/
+
+# Build output (src-tauri/.gitignore also covers target/)
+src-tauri/target/
